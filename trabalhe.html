@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trabalhe na NaDiaria: sem pagar para ver cliente</title>
+<meta name="description" content="Diarista, eletricista, encanador, pintor ou pedreiro em Salvador: receba pedidos perto de você e mande proposta grátis. Taxa zero até março de 2027.">
+<meta name="theme-color" content="#0F1B3D">
+<link rel="icon" href="img/favicon.png">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="hero" style="background:var(--noite)">
+  <div class="wrap">
+    <a href="index.html"><img class="wordmark" src="img/wordmark-white.svg" alt="NaDiaria" width="148" height="30"></a>
+    <h1>Ganha na diária.<br>Sem pagar para ver cliente.</h1>
+    <p class="lead">Pedidos de Salvador e Lauro chegam no seu celular, com foto, bairro e data. Você manda proposta grátis, com o seu preço, e escolhe o que quer pegar.</p>
+    <div class="actions">
+      <a class="btn btn-sol" id="baixar" href="https://github.com/venysssssssssss/nadiaria-site/releases/latest">Baixar o app e me cadastrar</a>
+    </div>
+    <p class="small">Cadastro grátis. Android 7 ou mais novo.</p>
+  </div>
+</header>
+<main>
+  <section class="wrap">
+    <h2>Diferente do que você conhece</h2>
+    <ol class="steps">
+      <li><strong>Sem moedas, sem pacote.</strong> Ver pedido e mandar proposta é grátis, sempre.</li>
+      <li><strong>Taxa zero até 1º de março de 2027.</strong> Depois, só quando você ganha: 12% no 1º serviço com cliente novo (máximo R$ 40) e 4% nos seguintes, com teto de R$ 30 por mês.</li>
+      <li><strong>Você vê a nota do cliente</strong> antes de propor: quantos serviços fez, se pagou certinho, se cancelou.</li>
+      <li><strong>Avaliação justa:</strong> às cegas, os dois lados avaliam, e você pode responder. Nota baixa não some, mas ofensa sim.</li>
+      <li><strong>Segurança:</strong> seu endereço e o do cliente só aparecem depois do aceite. Botão de emergência manda sua localização ao seu contato de confiança.</li>
+      <li><strong>Regra escrita e suporte que responde</strong> no mesmo dia, pelo WhatsApp. <a href="regras.html">Leia as regras</a>.</li>
+    </ol>
+  </section>
+  <section class="band">
+    <div class="wrap">
+      <h2>Como entrar</h2>
+      <ul class="facts">
+        <li><span class="num">1</span> Baixe o app e crie sua conta com seu WhatsApp.</li>
+        <li><span class="num">2</span> Monte seu perfil: foto, serviços, bairros, preço base e chave Pix.</li>
+        <li><span class="num">3</span> Envie documento com foto, selfie e a certidão de antecedentes (é grátis no site da Polícia Federal).</li>
+        <li><span class="num">4</span> A Equipe confere em até 48 horas. Verificado, os pedidos começam a chegar.</li>
+      </ul>
+      <p class="small on-anil">Indicou um colega que concluiu o primeiro serviço? Você ganha +1 mês sem taxa.</p>
+    </div>
+  </section>
+</main>
+<footer class="wrap foot">
+  <img src="img/mark.svg" alt="" width="28" height="26">
+  <p>NaDiaria, feita em Salvador. <a href="regras.html">Regras</a> · <a href="privacidade.html">Privacidade</a></p>
+</footer>
+<script>
+fetch('https://api.github.com/repos/venysssssssssss/nadiaria-site/releases/latest').then(r => r.ok ? r.json() : null)
+  .then(rel => { const a = rel && rel.assets && rel.assets.find(x => x.name.endsWith('.apk')); if (a) document.getElementById('baixar').href = a.browser_download_url; }).catch(() => {});
+</script>
+</body>
+</html>

@@ -11,7 +11,7 @@
 <main class="doc">
   <p><a href="index.html"><img src="img/wordmark-anil.svg" alt="NaDiaria" width="132" height="27"></a></p>
   <h1>Privacidade e termos de uso</h1>
-  <p class="small">Versão de 28 de novembro de 2026. Fase piloto em Salvador/BA.</p>
+  <p class="small">Versão de 28 de novembro de 2026 (v0.2). Fase piloto em Salvador/BA.</p>
 
   <h2>Quem somos</h2>
   <p>A NaDiaria é uma plataforma que aproxima pessoas que precisam de um serviço (clientes) de profissionais autônomos (diaristas, pedreiros, pintores, eletricistas e encanadores). A NaDiaria não presta os serviços e não recebe os pagamentos: o cliente paga direto ao profissional.</p>
@@ -22,7 +22,9 @@
     <li><strong>Pedidos:</strong> tipo de serviço, descrição, fotos que você enviar, bairro, endereço, data e período.</li>
     <li><strong>Perfil profissional:</strong> nome de exibição, foto, serviços, bairros atendidos, preço base, chave Pix e contato de confiança.</li>
     <li><strong>Verificação do profissional:</strong> documento com foto, selfie e certidão de antecedentes criminais emitida pelo próprio profissional. Documento e selfie podem ser dados pessoais sensíveis; só os tratamos com o seu consentimento, dado na tela de envio.</li>
-    <li><strong>Uso do serviço:</strong> propostas, conversas pelo app, avaliações, denúncias, datas de presença, chegada e conclusão.</li>
+    <li><strong>Uso do serviço:</strong> propostas, conversas pelo app, avaliações (estrelas, destaques, comentário e foto do resultado, se você enviar), denúncias, datas de presença, chegada e conclusão.</li>
+    <li><strong>Avisos no celular:</strong> um identificador do aparelho para notificações (token do Firebase Cloud Messaging, do Google). Ele é apagado quando você sai da conta ou exclui a conta.</li>
+    <li><strong>Cadastro:</strong> como você conheceu a NaDiaria e o código de indicação, se usar. Servem para medir a divulgação e dar o bônus de indicação.</li>
     <li><strong>Localização:</strong> só quando o profissional toca em "Pedir ajuda". Ela vai direto pelo WhatsApp para o contato de confiança e não fica guardada na NaDiaria.</li>
   </ul>
 
@@ -38,12 +40,21 @@
   <ul>
     <li>Endereço e WhatsApp do cliente aparecem só para o profissional escolhido, depois que o cliente aceita a proposta. O WhatsApp e a chave Pix do profissional aparecem só para esse cliente.</li>
     <li>Documentos de verificação ficam protegidos; só a equipe de verificação acessa. Clientes veem apenas o selo "Verificado".</li>
+    <li><strong>Operadores que agem em nosso nome:</strong> Google (Firebase Cloud Messaging), só para entregar as notificações; Cloudflare, que leva a conexão criptografada até o servidor. Eles não recebem seu endereço, seus documentos nem suas conversas para uso próprio.</li>
+    <li>Alertas internos da equipe (servidor fora do ar, fila de verificação) não levam nenhum dado pessoal.</li>
     <li>Não vendemos dados pessoais e não usamos seus dados para publicidade de terceiros.</li>
     <li>Os dados ficam em servidor próprio no Brasil (São Paulo). Cópias de segurança ficam em servidor próprio na França, na União Europeia, onde vale o GDPR, garantia adequada de proteção (art. 33, I).</li>
   </ul>
 
   <h2>Por quanto tempo</h2>
-  <p>Enquanto sua conta existir. Ao excluir a conta pelo app (Conta → Excluir minha conta), apagamos perfil, pedidos, conversas, avaliações recebidas e documentos de verificação. Cópias de segurança são substituídas pelas novas em até 30 dias.</p>
+  <p>Enquanto sua conta existir. Ao excluir a conta (no app, em Conta → Excluir minha conta, ou pelo suporte, veja <a href="excluir-conta.html">como excluir</a>):</p>
+  <ul>
+    <li>apagamos sua conta, perfil, documentos de verificação, conversas, aparelhos cadastrados e as avaliações que você recebeu;</li>
+    <li>nos seus pedidos, apagamos endereço, descrição, fotos e nome; o registro do serviço concluído fica, sem dados seus, no histórico do profissional;</li>
+    <li>as avaliações que você escreveu ficam no perfil de quem as recebeu, sem o seu nome;</li>
+    <li>denúncias de segurança contra a conta são guardadas por até 5 anos, para proteger outros usuários (legítimo interesse e proteção da vida);</li>
+    <li>cópias de segurança (banco e arquivos) são substituídas pelas novas em até 30 dias.</li>
+  </ul>
 
   <h2>Seus direitos</h2>
   <p>Você pode confirmar se tratamos seus dados, acessar, corrigir, pedir a portabilidade ou a exclusão, e revogar o consentimento dado para a verificação (art. 18). Edite seus dados pelo app ou fale com a equipe pelo canal de ajuda do app.</p>
@@ -57,7 +68,7 @@
     <li><strong>Preço por escrito.</strong> O valor e a data combinados são os da proposta aceita. Mudanças devem ser combinadas pela conversa do app.</li>
     <li><strong>Pagamento.</strong> Direto ao profissional, de preferência depois do serviço feito. Se houver sinal, recomendamos no máximo 20% do valor.</li>
     <li><strong>Taxas para profissionais.</strong> R$ 0 até 1º de março de 2027. Depois disso: 12% no primeiro serviço concluído com um cliente trazido pela NaDiaria (mínimo de R$ 8, máximo de R$ 40) e 4% nos serviços seguintes com o mesmo cliente, com teto de R$ 30 por mês. Clientes não pagam taxa. Nunca cobramos para ver pedidos ou enviar propostas.</li>
-    <li><strong>Avaliações reais.</strong> Só quem participou de um serviço confirmado pode avaliar.</li>
+    <li><strong>Avaliações reais.</strong> Só quem participou de um serviço confirmado pode avaliar, em até 14 dias, e a avaliação aparece quando os dois lados avaliam. Veja as <a href="regras.html">regras da comunidade</a> (selo Destaque, comparecimento, suspensão e contestação).</li>
     <li><strong>Respeito.</strong> Assédio, discriminação, golpe ou cobrança indevida levam à suspensão da conta. Use "Denunciar" no app; a denúncia bloqueia o contato entre as duas pessoas.</li>
     <li><strong>Emergência.</strong> Em perigo, ligue 190.</li>
   </ul>

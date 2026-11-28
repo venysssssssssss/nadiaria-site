@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Excluir conta — NaDiaria</title>
+<meta name="description" content="Como excluir sua conta da NaDiaria e o que acontece com seus dados.">
+<link rel="icon" href="img/favicon.png">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<main class="doc">
+  <p><a href="index.html"><img src="img/wordmark-anil.svg" alt="NaDiaria" width="132" height="27"></a></p>
+  <h1>Excluir sua conta da NaDiaria</h1>
+
+  <h2>Pelo app (na hora)</h2>
+  <ol>
+    <li>Abra a NaDiaria e entre na sua conta.</li>
+    <li>Toque em <strong>Conta</strong> (ou <strong>Perfil</strong>, se você é profissional).</li>
+    <li>Toque em <strong>Excluir minha conta</strong> e confirme.</li>
+  </ol>
+
+  <h2>Sem acesso ao app</h2>
+  <p id="suporte">Peça a exclusão pelo WhatsApp de suporte informando seu nome completo e o número de telefone cadastrado. Confirmamos que é você e excluímos em até 2 dias úteis.</p>
+
+  <h2>O que é apagado</h2>
+  <ul>
+    <li>Sua conta: nome, telefone, e-mail, senha, foto e perfil profissional.</li>
+    <li>Documentos de verificação (documento, selfie, certidão).</li>
+    <li>Suas conversas, os aparelhos cadastrados para avisos e as avaliações que <strong>você recebeu</strong>.</li>
+    <li>Nos seus pedidos, apagamos endereço, descrição, fotos e seu nome. Serviços em andamento são cancelados e a outra pessoa é avisada.</li>
+  </ul>
+
+  <h2>O que fica, e por quê</h2>
+  <ul>
+    <li>As avaliações que você escreveu continuam no perfil de quem as recebeu, sem o seu nome ("Conta excluída"), porque fazem parte da reputação dessa pessoa.</li>
+    <li>O registro de serviço concluído (data, valor, categoria) continua no histórico do profissional, sem dados seus.</li>
+    <li>Denúncias de segurança feitas contra a conta ficam guardadas por até 5 anos, para proteger outros usuários (legítimo interesse e proteção da vida, LGPD art. 7º, IX e VII).</li>
+    <li>Cópias de segurança são substituídas em até 30 dias.</li>
+  </ul>
+  <p><a href="privacidade.html">Privacidade e termos</a> · <a href="regras.html">Regras da comunidade</a></p>
+</main>
+<script>
+fetch('api.json').then(r => r.json()).then(c => {
+  if (!c.support) return;
+  const d = String(c.support).replace(/\D/g, '');
+  const a = document.createElement('a');
+  a.href = 'https://wa.me/' + (d.startsWith('55') ? d : '55' + d) + '?text=' + encodeURIComponent('Quero excluir minha conta da NaDiaria. Nome: ... Telefone cadastrado: ...');
+  a.textContent = 'Abrir o WhatsApp de suporte';
+  a.className = 'btn btn-sol';
+  document.getElementById('suporte').after(a);
+}).catch(() => {});
+</script>
+</body>
+</html>

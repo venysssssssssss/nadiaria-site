@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Profissional verificado — NaDiaria</title>
+<meta name="description" content="Perfil de profissional verificado na NaDiaria, em Salvador.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="img/favicon.png">
+<link rel="stylesheet" href="site.css">
+<style>
+.card { background: var(--branco); border: 1px solid var(--linha); border-radius: 24px; padding: 24px; max-width: 640px; }
+.who { display: flex; gap: 16px; align-items: center; }
+.who img { width: 88px; height: 88px; border-radius: 50%; object-fit: cover; background: var(--anil-claro); outline: 1px solid rgb(0 0 0 / .1); outline-offset: -1px; }
+.badges { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.badge { font-size: 14px; font-weight: 600; padding: 4px 12px; border-radius: 999px; background: var(--anil-claro); color: var(--anil); }
+.badge.sol { background: #FFF1D1; color: #6B4A00; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; margin: 16px 0; }
+.stat { background: var(--nevoa); border-radius: 16px; padding: 12px 14px; }
+.stat b { display: block; font-size: 22px; font-variant-numeric: tabular-nums; }
+.rev { border-top: 1px solid var(--linha); padding: 14px 0; }
+.rev .reply { margin: 8px 0 0 12px; padding-left: 12px; border-left: 3px solid var(--anil-claro); color: var(--cinza); }
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; margin: 16px 0; }
+.gallery img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 12px; outline: 1px solid rgb(0 0 0 / .1); outline-offset: -1px; }
+</style>
+</head>
+<body>
+<main class="doc">
+  <p><a href="index.html"><img src="img/wordmark-anil.svg" alt="NaDiaria" width="132" height="27"></a></p>
+  <div id="perfil" class="card" aria-live="polite"><p>Carregando perfil…</p></div>
+  <div class="actions"><a class="btn btn-sol" id="baixar" href="index.html">Contratar pela NaDiaria</a></div>
+  <p class="small">Profissionais com documento, selfie e antecedentes conferidos pela Equipe NaDiaria. Avaliações só de quem contratou. <a href="regras.html">Como funciona</a>.</p>
+</main>
+<script>
+const TAGS = { pontual: 'Pontual', caprichoso: 'Caprichoso', educado: 'Educado', organizado: 'Organizado', preco_justo: 'Preço justo', rapido: 'Resolveu rápido' };
+const el = (tag, props = {}, kids = []) => { const e = document.createElement(tag); Object.assign(e, props); for (const k of [].concat(kids)) e.append(k); return e; };
+const box = document.getElementById('perfil');
+const id = new URLSearchParams(location.search).get('id') || '';
+(async () => {
+  try {
+    if (!/^[a-z0-9]{15}$/.test(id)) throw new Error('link inválido');
+    const { api } = await (await fetch('api.json', { cache: 'no-store' })).json();
+    const r = await fetch(`${api}/api/nd/public/pro/${id}`);
+    if (!r.ok) throw new Error('não encontrado');
+    const p = await r.json();
+    document.title = `${p.name}: ${p.categories.join(', ')} em Salvador · NaDiaria`;
+    box.replaceChildren();
+    const photo = el('img', { src: p.photo || 'img/icon.png', alt: '', width: 88, height: 88 });
+    box.append(el('div', { className: 'who' }, [photo, el('div', {}, [el('h1', { textContent: p.name, style: 'font-size:28px;margin:0' }), el('p', { className: 'small', textContent: p.categories.join(' · ') })])]));
+    const badges = el('div', { className: 'badges' }, [el('span', { className: 'badge', textContent: '✓ Verificado' })]);
+    if (p.badge === 'destaque') badges.append(el('span', { className: 'badge sol', textContent: '☀ Destaque NaDiaria' }));
+    if (p.rating == null) badges.append(el('span', { className: 'badge', textContent: 'Novo na NaDiaria' }));
+    box.append(badges);
+    if (p.bio) box.append(el('p', { textContent: p.bio }));
+    const stats = el('div', { className: 'stats' });
+    const stat = (v, l) => stats.append(el('div', { className: 'stat' }, [el('b', { textContent: v }), el('span', { className: 'small', textContent: l })]));
+    if (p.rating != null) stat(`★ ${p.rating.toFixed(1).replace('.', ',')}`, `${p.rating_count} avaliações`);
+    stat(String(p.jobs_done), 'serviços feitos');
+    if (p.jobs_done > 0) stat(`${Math.round(p.show_rate)}%`, 'comparecimento');
+    if (p.rehire_count > 0) stat(String(p.rehire_count), 'clientes voltaram');
+    box.append(stats);
+    if (p.tags_top && p.tags_top.length) box.append(el('div', { className: 'badges' }, p.tags_top.filter(t => TAGS[t.tag]).map(t => el('span', { className: 'badge', textContent: `${TAGS[t.tag]} · ${t.n}` }))));
+    const area = p.serves_all ? 'Atende toda Salvador' : `Atende: ${p.neighborhoods.join(', ')}`;
+    box.append(el('p', { className: 'small', textContent: area }));
+    if (p.portfolio.length) box.append(el('div', { className: 'gallery' }, p.portfolio.slice(0, 6).map(src => el('img', { src, alt: 'Trabalho realizado', loading: 'lazy' }))));
+    for (const rv of p.reviews) {
+      const d = el('div', { className: 'rev' }, [el('strong', { textContent: `${'★'.repeat(rv.stars)} ${rv.author_name}` }), el('span', { className: 'small', textContent: ' · ' + new Date(rv.created.replace(' ', 'T')).toLocaleDateString('pt-BR') })]);
+      if (rv.comment) d.append(el('p', { textContent: rv.comment, style: 'margin:6px 0 0' }));
+      if (rv.reply) d.append(el('p', { className: 'reply', textContent: `Resposta: ${rv.reply}` }));
+      box.append(d);
+    }
+  } catch (e) {
+    box.replaceChildren(el('p', { textContent: 'Não encontramos esse perfil. Ele pode ter saído da NaDiaria ou o link está incompleto.' }));
+  }
+})();
+fetch('https://api.github.com/repos/venysssssssssss/nadiaria-site/releases/latest').then(r => r.ok ? r.json() : null)
+  .then(rel => { const a = rel && rel.assets && rel.assets.find(x => x.name.endsWith('.apk')); if (a) document.getElementById('baixar').href = a.browser_download_url; }).catch(() => {});
+</script>
+</body>
+</html>

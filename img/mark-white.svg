@@ -1,4 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 300" role="img" aria-label="NaDiaria">
-  <path d="M48 300V160a92 92 0 0 1 184 0v140" fill="none" stroke="#FFFFFF" stroke-width="64"/>
-  <circle cx="278" cy="40" r="36" fill="#FFB627"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="31 20 194 216" role="img" aria-label="NaDiaria"><defs><mask id="m" maskUnits="userSpaceOnUse" x="-50" y="-50" width="400" height="800"><rect x="-50" y="-50" width="400" height="800" fill="#fff"/><circle cx="128" cy="56" r="45" fill="#000"/></mask></defs><path mask="url(#m)" d="M60 236V124a68 68 0 0 1 136 0v112" fill="none" stroke="#FFFFFF" stroke-width="58"/><circle cx="128" cy="56" r="36" fill="#FFB627"/></svg>

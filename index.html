@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NaDiaria — Resolve na diária</title>
+<meta name="description" content="Diarista, pedreiro, pintor, eletricista e encanador em Salvador. Profissionais verificados, proposta grátis, preço combinado por escrito.">
+<meta name="theme-color" content="#1E3FA8">
+<link rel="icon" href="img/favicon.png">
+<meta property="og:title" content="NaDiaria — Resolve na diária">
+<meta property="og:description" content="Gente verificada, perto de você, com preço combinado por escrito. Salvador/BA.">
+<meta property="og:image" content="img/icon.png">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <img class="wordmark" src="img/wordmark-white.svg" alt="NaDiaria" width="148" height="30">
+    <div class="hero-grid">
+      <div>
+        <h1>Resolve na diária.</h1>
+        <p class="lead">Diarista, pedreiro, pintor, eletricista e encanador em Salvador. Gente verificada, perto de você, com preço combinado por escrito.</p>
+        <div class="actions">
+          <a class="btn btn-sol" id="baixar" href="https://github.com/venysssssssssss/nadiaria-site/releases/latest">Baixar o app para Android</a>
+          <a class="btn btn-line" href="#trabalhar">Quero trabalhar</a>
+        </div>
+        <p class="small">Grátis. Android 7 ou mais novo. iPhone em breve.</p>
+      </div>
+      <img class="mark" src="img/mark-white.svg" alt="" width="240" height="225">
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="wrap how">
+    <h2>Como funciona</h2>
+    <ol class="steps">
+      <li><strong>Conte o que precisa.</strong> Escolha o serviço, o bairro e o dia. Pedir é grátis.</li>
+      <li><strong>Receba até 5 propostas.</strong> De profissionais com documento e antecedentes conferidos, com preço e data por escrito.</li>
+      <li><strong>Escolha e combine.</strong> Só quem você escolher vê seu endereço e seu WhatsApp.</li>
+      <li><strong>Pague depois.</strong> Pix direto para quem trabalhou, quando o serviço estiver feito.</li>
+    </ol>
+  </section>
+
+  <section class="band" id="trabalhar">
+    <div class="wrap">
+      <h2>Ganha na diária.</h2>
+      <p class="lead">Aqui o profissional não paga pra ver cliente. Cadastro e propostas são grátis, você define seu preço e escolhe os pedidos.</p>
+      <ul class="facts">
+        <li><span class="num">R$ 0</span> de taxa até 1º de março de 2027</li>
+        <li><span class="num">12%</span> só no 1º serviço com um cliente que a NaDiaria trouxe</li>
+        <li><span class="num">4%</span> nos serviços seguintes com o mesmo cliente, com teto de R$ 30 por mês</li>
+      </ul>
+      <p class="small on-anil">Sem moedas, sem pacote, sem pagar por contato. Você só paga quando ganha.</p>
+    </div>
+  </section>
+
+  <section class="wrap install">
+    <h2>Instalar no Android</h2>
+    <ol class="steps">
+      <li>Toque em <strong>Baixar o app para Android</strong> e abra o arquivo <em>.apk</em>.</li>
+      <li>Se o Android pedir, permita instalar apps desta fonte. É o aviso padrão para apps fora da Play Store.</li>
+      <li>Abra a NaDiaria, crie sua conta com seu WhatsApp e pronto.</li>
+    </ol>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <img src="img/mark.svg" alt="" width="28" height="26">
+  <p>NaDiaria, feita em Salvador. <a href="privacidade.html">Privacidade e termos</a></p>
+</footer>
+<script>
+// aponta o botão direto para o APK da versão mais recente, quando disponível
+fetch('https://api.github.com/repos/venysssssssssss/nadiaria-site/releases/latest')
+  .then(r => r.ok ? r.json() : null)
+  .then(rel => { const a = rel && rel.assets && rel.assets.find(x => x.name.endsWith('.apk')); if (a) document.getElementById('baixar').href = a.browser_download_url; })
+  .catch(() => {});
+</script>
+</body>
+</html>

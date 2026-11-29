@@ -21,7 +21,13 @@
   </ol>
 
   <h2>Sem acesso ao app</h2>
-  <p id="suporte">Peça a exclusão pelo WhatsApp de suporte informando seu nome completo e o número de telefone cadastrado. Confirmamos que é você e excluímos em até 2 dias úteis.</p>
+  <p id="suporte">Peça a exclusão aqui. A Equipe confere que é você pelo WhatsApp cadastrado e exclui em até 2 dias úteis.</p>
+  <form id="pedido" style="display:grid;gap:12px;max-width:420px">
+    <label>Nome completo<br><input name="name" required minlength="2" maxlength="80" autocomplete="name" style="width:100%;min-height:48px;font:inherit;padding:0 12px;border:1px solid var(--cinza);border-radius:12px"></label>
+    <label>WhatsApp cadastrado (com DDD)<br><input name="phone" required inputmode="tel" autocomplete="tel" placeholder="(71) 99999-0000" style="width:100%;min-height:48px;font:inherit;padding:0 12px;border:1px solid var(--cinza);border-radius:12px"></label>
+    <button class="btn btn-sol" type="submit" style="border:0;font:inherit;font-weight:600;cursor:pointer">Pedir exclusão da conta</button>
+    <p id="resposta" class="small" role="status"></p>
+  </form>
 
   <h2>O que é apagado</h2>
   <ul>
@@ -41,6 +47,20 @@
   <p><a href="privacidade.html">Privacidade e termos</a> · <a href="regras.html">Regras da comunidade</a></p>
 </main>
 <script>
+document.getElementById('pedido').addEventListener('submit', async (ev) => {
+  ev.preventDefault();
+  const f = new FormData(ev.target), out = document.getElementById('resposta');
+  const phone = String(f.get('phone')).replace(/\D/g, '').replace(/^55(?=\d{10,11}$)/, '');
+  if (!/^[1-9][0-9]9?[0-9]{8}$/.test(phone)) { out.textContent = 'Confira o WhatsApp: DDD + número, ex.: (71) 99999-0000.'; return; }
+  out.textContent = 'Enviando…';
+  try {
+    const { api } = await (await fetch('api.json', { cache: 'no-store' })).json();
+    const r = await fetch(`${api}/api/collections/support_requests/records`, { method: 'POST', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ name: f.get('name'), phone, topic: 'conta', message: 'Pedido de exclusão de conta feito pelo site.' }) });
+    const d = await r.json().catch(() => ({}));
+    out.textContent = r.ok ? 'Pedido recebido. A Equipe confirma pelo seu WhatsApp e exclui em até 2 dias úteis.' : (d.message || 'Não deu para enviar agora. Tente de novo em alguns minutos.');
+  } catch { out.textContent = 'Sem conexão com a NaDiaria agora. Tente de novo em alguns minutos.'; }
+});
 fetch('api.json').then(r => r.json()).then(c => {
   if (!c.support) return;
   const d = String(c.support).replace(/\D/g, '');
